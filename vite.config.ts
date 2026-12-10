@@ -92,7 +92,7 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: process.env.VERCEL ? vercelAdapter({ runtime: 'nodejs22.x' }) : nodeAdapter()
+			adapter: process.env.VERCEL ? vercelAdapter({ runtime: 'nodejs24.x' }) : nodeAdapter()
 		})
 	],
 	server: {
