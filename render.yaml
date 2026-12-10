@@ -12,7 +12,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: PUBLIC_SITE_URL
-        sync: false
+        value: https://luckies-mini-cookie-bites.onrender.com
       - key: PUBLIC_FIREBASE_API_KEY
         sync: false
       - key: PUBLIC_FIREBASE_AUTH_DOMAIN
@@ -38,20 +38,20 @@ services:
       - key: ADMIN_WHATSAPP_NUMBER
         value: "919629508118"
       - key: PUBLIC_RAZORPAY_KEY_ID
-        sync: false
+        value: ""
       - key: RAZORPAY_KEY_ID
-        sync: false
+        value: ""
       - key: RAZORPAY_KEY_SECRET
-        sync: false
+        value: ""
       - key: RAZORPAY_WEBHOOK_SECRET
-        sync: false
+        value: ""
       - key: CALLMEBOT_WHATSAPP_APIKEY
-        sync: false
+        value: ""
       - key: WHATSAPP_CLOUD_ACCESS_TOKEN
-        sync: false
+        value: ""
       - key: WHATSAPP_CLOUD_PHONE_NUMBER_ID
-        sync: false
+        value: ""
       - key: WHATSAPP_CLOUD_TEMPLATE_NAME
-        sync: false
+        value: ""
       - key: ORDER_NOTIFY_WEBHOOK_URL
-        sync: false
+        value: ""

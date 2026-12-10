@@ -14,9 +14,11 @@ import { getStorage, type Storage } from 'firebase-admin/storage';
 dns.setDefaultResultOrder('ipv4first');
 
 function getServiceAccountConfig() {
-	const projectId = FIREBASE_PROJECT_ID;
-	const clientEmail = FIREBASE_CLIENT_EMAIL;
-	const privateKey = FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n');
+	const projectId = FIREBASE_PROJECT_ID?.trim();
+	const clientEmail = FIREBASE_CLIENT_EMAIL?.trim();
+	const privateKey = FIREBASE_PRIVATE_KEY?.trim()
+		.replace(/^["']|["']$/g, '')
+		.replace(/\\n/g, '\n');
 
 	if (!projectId || !clientEmail || !privateKey) {
 		return null;
