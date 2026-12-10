@@ -1,0 +1,218 @@
+@import 'tailwindcss';
+
+@theme {
+	/* Brand Colors (Royal Burgundy & Soft Gold Default) */
+	--color-burgundy: #5c1626;
+	--color-burgundy-dark: #430e1a;
+	--color-burgundy-light: #7a2337;
+	--color-cream: #f5ede0;
+	--color-cream-dark: #e8dcc8;
+	--color-gold: #c69f54;
+	--color-gold-dark: #9f7a34;
+	--color-gold-light: #dfbe7d;
+	--color-offwhite: #fbf8f3;
+	--color-ink: #22181a;
+	--color-muted: #665659;
+	--color-border: #e5d8c8;
+
+	/* Typography */
+	--font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	--font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+		sans-serif;
+
+	/* Unified Larger, High-Legibility Type Scale (Storefront & Admin) */
+	--text-xs: 0.9375rem;
+	--text-xs--line-height: 1.45;
+	--text-sm: 1.0625rem;
+	--text-sm--line-height: 1.5;
+	--text-base: 1.1875rem;
+	--text-base--line-height: 1.6;
+	--text-lg: 1.3125rem;
+	--text-lg--line-height: 1.5;
+	--text-xl: 1.5rem;
+	--text-xl--line-height: 1.35;
+	--text-2xl: 1.85rem;
+	--text-2xl--line-height: 1.25;
+	--text-3xl: 2.3rem;
+	--text-3xl--line-height: 1.18;
+	--text-4xl: 2.75rem;
+	--text-4xl--line-height: 1.14;
+	--text-5xl: 3.45rem;
+	--text-5xl--line-height: 1.08;
+	--text-6xl: 4.2rem;
+	--text-6xl--line-height: 1.05;
+	--text-7xl: 5rem;
+	--text-7xl--line-height: 1.03;
+
+	/* Shadows */
+	--shadow-card: 0 6px 24px -6px rgba(92, 22, 38, 0.09);
+	--shadow-elevated: 0 16px 38px -10px rgba(92, 22, 38, 0.16);
+}
+
+/* Curated Luxury Bakery Theme Presets */
+:root[data-theme='espresso'] {
+	--color-burgundy: #361d17;
+	--color-burgundy-dark: #24120e;
+	--color-burgundy-light: #522e25;
+	--color-cream: #f4ebe1;
+	--color-cream-dark: #e6d7c6;
+	--color-gold: #d2a354;
+	--color-gold-dark: #a07630;
+	--color-gold-light: #e7c27d;
+	--color-offwhite: #fcf9f5;
+	--color-ink: #1f1613;
+	--color-muted: #685751;
+	--color-border: #e4d6c7;
+}
+
+:root[data-theme='pistachio'] {
+	--color-burgundy: #1e3b2f;
+	--color-burgundy-dark: #13281f;
+	--color-burgundy-light: #2d5544;
+	--color-cream: #eef2e6;
+	--color-cream-dark: #dce4cd;
+	--color-gold: #c8a253;
+	--color-gold-dark: #97752f;
+	--color-gold-light: #e2c179;
+	--color-offwhite: #fafaf6;
+	--color-ink: #18231d;
+	--color-muted: #56665d;
+	--color-border: #d8e0ce;
+}
+
+:root[data-theme='velvet'] {
+	--color-burgundy: #751b31;
+	--color-burgundy-dark: #561122;
+	--color-burgundy-light: #942943;
+	--color-cream: #f9ecef;
+	--color-cream-dark: #eed9df;
+	--color-gold: #cf9c52;
+	--color-gold-dark: #9c7031;
+	--color-gold-light: #e5bb78;
+	--color-offwhite: #fdf9fa;
+	--color-ink: #27151a;
+	--color-muted: #6f535b;
+	--color-border: #ead7dc;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		background-color: var(--color-offwhite);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		font-size: 16px;
+		-webkit-font-smoothing: antialiased;
+		transition:
+			background-color 0.25s ease,
+			color 0.25s ease;
+	}
+
+	body {
+		font-size: 1.0625rem;
+		line-height: 1.55;
+		overflow-x: clip;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	.font-display {
+		font-family: var(--font-serif);
+		letter-spacing: -0.015em;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-gold-dark);
+		outline-offset: 2px;
+	}
+}
+
+.text-\[10px\],
+.text-\[11px\] {
+	font-size: 0.875rem;
+	line-height: 1.35;
+}
+
+@keyframes marquee-scroll {
+	0% {
+		transform: translateX(0%);
+	}
+	100% {
+		transform: translateX(-50%);
+	}
+}
+
+@layer utilities {
+	.luxury-surface {
+		background-color: var(--color-offwhite);
+		border: 1px solid var(--color-border);
+	}
+
+	.burgundy-panel {
+		background-color: var(--color-burgundy);
+		color: var(--color-offwhite);
+	}
+
+	.bg-patisserie {
+		background-color: var(--color-cream);
+		background-image: radial-gradient(
+			color-mix(in srgb, var(--color-gold-dark) 18%, transparent) 1px,
+			transparent 1px
+		);
+		background-size: 22px 22px;
+	}
+
+	.gold-hairline {
+		box-shadow:
+			inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 35%, transparent),
+			var(--shadow-card);
+	}
+
+	.bakery-band {
+		background-color: var(--color-cream);
+		background-image:
+			radial-gradient(
+				circle at 12% 18%,
+				color-mix(in srgb, var(--color-gold) 14%, transparent) 0,
+				transparent 42%
+			),
+			radial-gradient(
+				circle at 88% 82%,
+				color-mix(in srgb, var(--color-burgundy) 8%, transparent) 0,
+				transparent 45%
+			);
+	}
+
+	.editorial-card {
+		border: 1px solid var(--color-border);
+		box-shadow: var(--shadow-card);
+		transition:
+			transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+			box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 0.25s ease;
+	}
+
+	.editorial-card:hover {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-elevated);
+		border-color: color-mix(in srgb, var(--color-burgundy) 32%, transparent);
+	}
+
+	.animate-marquee {
+		display: flex;
+		width: max-content;
+		animation: marquee-scroll 28s linear infinite;
+	}
+
+	.animate-marquee:hover {
+		animation-play-state: paused;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-marquee {
+		animation: none;
+	}
+}

@@ -1,0 +1,57 @@
+services:
+  - type: web
+    name: luckies-mini-cookie-bites
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PUBLIC_SITE_URL
+        sync: false
+      - key: PUBLIC_FIREBASE_API_KEY
+        sync: false
+      - key: PUBLIC_FIREBASE_AUTH_DOMAIN
+        sync: false
+      - key: PUBLIC_FIREBASE_PROJECT_ID
+        sync: false
+      - key: PUBLIC_FIREBASE_STORAGE_BUCKET
+        sync: false
+      - key: PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+        sync: false
+      - key: PUBLIC_FIREBASE_APP_ID
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: ORDER_TOKEN_SECRET
+        generateValue: true
+      - key: ADMIN_WHATSAPP_NUMBER
+        value: "919629508118"
+      - key: PUBLIC_RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: CALLMEBOT_WHATSAPP_APIKEY
+        sync: false
+      - key: WHATSAPP_CLOUD_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_CLOUD_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_CLOUD_TEMPLATE_NAME
+        sync: false
+      - key: ORDER_NOTIFY_WEBHOOK_URL
+        sync: false
